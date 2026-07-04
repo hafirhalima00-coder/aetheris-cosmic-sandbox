@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AETHERIS // Quantum Nebula & Soundscape Generator</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <!-- 3D Canvas Background -->
+    <canvas id="webgl-canvas"></canvas>
+
+    <!-- Interactive Mouse Trailing Particle Canvas -->
+    <canvas id="ui-glow-canvas"></canvas>
+
+    <!-- Custom Cursor Glow -->
+    <div id="custom-cursor"></div>
+    <div id="custom-cursor-dot"></div>
+
+    <!-- INITIALIZATION OVERLAY (GATEWAY) -->
+    <div id="init-overlay">
+      <div class="overlay-glow"></div>
+      <div class="init-card">
+        <div class="scanner-line"></div>
+        <div class="terminal-header">// COGNITIVE OVERLAY SYSTEM V3.5</div>
+        <h1 class="glitch-title" data-text="AETHERIS">AETHERIS</h1>
+        <p class="init-desc">
+          Quantum physical nebula synthesizer. This terminal loads real-time GPU particle simulation and high-resonance soundscape oscillators. Audio permission required to sync sound synthesis engine.
+        </p>
+        <div class="system-checks">
+          <div class="check-item"><span class="check-status status-ok"></span> THREE.JS CORE: READY</div>
+          <div class="check-item"><span class="check-status status-ok"></span> WEB AUDIO DRIVERS: PENDING</div>
+          <div class="check-item"><span class="check-status status-ok"></span> GSAP TWEEN ENGINE: CALIBRATED</div>
+        </div>
+        <button id="btn-init" class="pulse-btn">
+          <span>INITIATE CORE SYNAPSE</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- MAIN DASHBOARD -->
+    <div id="dashboard" class="hidden">
+      <!-- HEADER -->
+      <header class="dashboard-header">
+        <div class="brand">
+          <span class="brand-sub">// CORP-NEO-TECH //</span>
+          <h1 class="brand-title">AETHERIS</h1>
+        </div>
+        <div class="telemetry-bar">
+          <div class="status-indicator">
+            <span class="indicator-dot blinking"></span>
+            <span class="indicator-label">SYNAPSE ONLINE</span>
+          </div>
+          <div class="divider"></div>
+          <div class="diag-pair">
+            <span class="diag-label">STABILITY</span>
+            <span class="diag-val" id="stability-val">99.84%</span>
+          </div>
+          <div class="diag-pair">
+            <span class="diag-label">ENTROPY</span>
+            <span class="diag-val" id="entropy-val">0.024</span>
+          </div>
+          <div class="diag-pair">
+            <span class="diag-label">CORE TEMP</span>
+            <span class="diag-val" id="temp-val">12.4K</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- LEFT SIDEBAR: PARTICLE SIMULATION PARAMETERS -->
+      <aside class="panel left-panel">
+        <div class="panel-header">
+          <h2>NEBULA CORE KINETICS</h2>
+          <span class="panel-tag">[SYS.KNTCS]</span>
+        </div>
+        <div class="panel-content">
+          <!-- Preset Selector -->
+          <div class="control-group">
+            <label class="control-title">COSMIC STATE PRESETS</label>
+            <div class="presets-grid">
+              <button class="preset-btn active" data-preset="supernova">
+                <span class="btn-label">SUPERNOVA</span>
+                <span class="btn-sub">COLLAPSE</span>
+              </button>
+              <button class="preset-btn" data-preset="blackhole">
+                <span class="btn-label">SINGULARITY</span>
+                <span class="btn-sub">VORTEX</span>
+              </button>
+              <button class="preset-btn" data-preset="cradle">
+                <span class="btn-label">CRADLE</span>
+                <span class="btn-sub">STELLAR</span>
+              </button>
+              <button class="preset-btn" data-preset="chaos">
+                <span class="btn-label">CHAOS</span>
+                <span class="btn-sub">QUANTUM</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Particle Parameters Sliders -->
+          <div class="control-group">
+            <div class="slider-header">
+              <span class="control-title">PARTICLE DENSITY</span>
+              <span class="slider-val" id="density-display">70,000</span>
+            </div>
+            <div class="range-slider-wrapper">
+              <input type="range" id="slider-density" min="10000" max="150000" step="5000" value="70000" class="neon-slider" />
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="slider-header">
+              <span class="control-title">SIMULATION SPEED</span>
+              <span class="slider-val" id="speed-display">1.2x</span>
+            </div>
+            <div class="range-slider-wrapper">
+              <input type="range" id="slider-speed" min="0.1" max="4.0" step="0.1" value="1.2" class="neon-slider" />
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="slider-header">
+              <span class="control-title">GRAVITY INTENSITY</span>
+              <span class="slider-val" id="gravity-display">0.45</span>
+            </div>
+            <div class="range-slider-wrapper">
+              <input type="range" id="slider-gravity" min="0" max="2.0" step="0.05" value="0.45" class="neon-slider" />
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="slider-header">
+              <span class="control-title">QUANTUM TURBULENCE</span>
+              <span class="slider-val" id="turbulence-display">1.0</span>
+            </div>
+            <div class="range-slider-wrapper">
+              <input type="range" id="slider-turbulence" min="0" max="5" step="0.1" value="1.0" class="neon-slider" />
+            </div>
+          </div>
+
+          <!-- Color Schemes -->
+          <div class="control-group">
+            <label class="control-title">SPECTRUM ALIGNMENT</label>
+            <div class="color-chips-wrapper">
+              <div class="color-chip active" data-color="orion" style="background: linear-gradient(135deg, #00f2fe, #4facfe);">
+                <span class="chip-tooltip">Orion Teal</span>
+              </div>
+              <div class="color-chip" data-color="pulsar" style="background: linear-gradient(135deg, #b900b4, #ff007f);">
+                <span class="chip-tooltip">Pulsar Fuchsia</span>
+              </div>
+              <div class="color-chip" data-color="nebula" style="background: linear-gradient(135deg, #7000ff, #0015ff);">
+                <span class="chip-tooltip">Deep Void Indigo</span>
+              </div>
+              <div class="color-chip" data-color="solar" style="background: linear-gradient(135deg, #ff416c, #ff4b2b);">
+                <span class="chip-tooltip">Solar Flare</span>
+              </div>
+              <div class="color-chip" data-color="monochrome" style="background: linear-gradient(135deg, #e0e0e0, #424242);">
+                <span class="chip-tooltip">Monochromatic</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT SIDEBAR: SOUNDSCAPE RESONANCE & TELEMETRY -->
+      <aside class="panel right-panel">
+        <div class="panel-header">
+          <h2>AUDIO SYNTH RESONATOR</h2>
+          <span class="panel-tag">[SYS.SYNTH]</span>
+        </div>
+        <div class="panel-content">
+          <!-- Audio Waveform Live Display -->
+          <div class="control-group">
+            <label class="control-title">LIVE OSCILLOSCOPE WAVE</label>
+            <div class="oscillator-canvas-container">
+              <canvas id="oscillator-canvas"></canvas>
+              <div class="canvas-grid-lines"></div>
+            </div>
+          </div>
+
+          <!-- Audio Parameters Sliders -->
+          <div class="control-group">
+            <div class="slider-header">
+              <span class="control-title">SYNTH LEVEL (GAIN)</span>
+              <span class="slider-val" id="gain-display">60%</span>
+            </div>
+            <div class="range-slider-wrapper">
+              <input type="range" id="slider-gain" min="0" max="1" step="0.05" value="0.6" class="neon-slider" />
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="slider-header">
+              <span class="control-title">BASE DRONE FREQ</span>
+              <span class="slider-val" id="drone-display">110 Hz</span>
+            </div>
+            <div class="range-slider-wrapper">
+              <input type="range" id="slider-drone" min="55" max="330" step="5" value="110" class="neon-slider" />
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="slider-header">
+              <span class="control-title">PITCH LFO RATE</span>
+              <span class="slider-val" id="lfo-display">1.5 Hz</span>
+            </div>
+            <div class="range-slider-wrapper">
+              <input type="range" id="slider-lfo" min="0.1" max="15.0" step="0.1" value="1.5" class="neon-slider" />
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="slider-header">
+              <span class="control-title">SPACE REFLEX (DELAY)</span>
+              <span class="slider-val" id="delay-display">0.4s</span>
+            </div>
+            <div class="range-slider-wrapper">
+              <input type="range" id="slider-delay" min="0" max="1.0" step="0.05" value="0.4" class="neon-slider" />
+            </div>
+          </div>
+
+          <!-- Simulated Live Matrix -->
+          <div class="control-group telemetry-table">
+            <label class="control-title">DIAGNOSTIC MATRIX FEED</label>
+            <div class="matrix-grid">
+              <div class="matrix-cell">
+                <span class="matrix-lbl">HIGGS FIELD RES.</span>
+                <span class="matrix-val val-cyan" id="m-higgs">1.442 GeV</span>
+              </div>
+              <div class="matrix-cell">
+                <span class="matrix-lbl">DARK ENERGY COEF.</span>
+                <span class="matrix-val val-purple" id="m-dark">0.724 eV</span>
+              </div>
+              <div class="matrix-cell">
+                <span class="matrix-lbl">VORTEX VELOCITY</span>
+                <span class="matrix-val val-pink" id="m-velocity">88.24 km/s</span>
+              </div>
+              <div class="matrix-cell">
+                <span class="matrix-lbl">MUTATOR FREQ</span>
+                <span class="matrix-val val-yellow" id="m-mutator">4.120 kHz</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- BOTTOM CONTROL PANEL FOR USER PROMPTING / INSTRUCTIONS -->
+      <footer class="dashboard-footer">
+        <div class="interaction-help">
+          <span class="pulse-ring"></span>
+          <span class="help-text">DRAG TO ROTATE // DOUBLE CLICK TO TRIGGER COSMIC COLLAPSE // CLICK OR MOVE MOUSE TO PLAY THE NEBULA SYNTH</span>
+        </div>
+        <div class="credits">// AETHERIS CORE LABS // TERMINAL-01</div>
+      </footer>
+    </div>
+
+    <!-- Script loading is handled by Vite -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
