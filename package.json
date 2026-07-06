@@ -1,8 +1,16 @@
 {
   "name": "aetheris-cosmic-sandbox",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
+  "author": "hafirhalima00-coder",
+  "description": "A 3D interactive quantum nebula particle simulator with real-time audio synthesis. GPU-accelerated particle physics meets Web Audio soundscapes.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hafirhalima00-coder/aetheris-cosmic-sandbox.git"
+  },
+  "keywords": ["threejs", "webgl", "particles", "nebula", "audio-synthesis", "gsap", "vite", "3d-visualization"],
   "scripts": {
     "dev": "vite",
     "build": "vite build",
